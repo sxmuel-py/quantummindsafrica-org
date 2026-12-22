@@ -1,132 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import SiteFooter from "@/components/SiteFooter";
 import DonationModal from "@/components/DonationModal";
 import GalleryModal from "@/components/GalleryModal";
-import {
-  Camera,
-  ArrowLeft,
-  Heart,
-  Sparkles,
-  ShieldCheck,
-  Phone,
-  Mail,
-  MapPin,
-} from "lucide-react";
-import Link from "next/link";
-
-interface GalleryItem {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  imageSrc: string;
-}
+import { GALLERY_ITEMS, type GalleryItem } from "@/data/gallery";
+import { ArrowLeft, Camera, Sparkles } from "lucide-react";
 
 export default function DedicatedGalleryPage() {
   const [isDonationOpen, setIsDonationOpen] = useState(false);
   const [selectedGalleryItem, setSelectedGalleryItem] = useState<GalleryItem | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
 
-  const galleryItems: GalleryItem[] = [
-    {
-      id: "qm_1",
-      title: "Interactive School Outreach & Science Demonstration",
-      category: "School Outreach",
-      description:
-        "Quantum Minds Africa Initiative (QMAI) team conducting hands-on physics and chemistry demonstrations in a Nigerian public school classroom.",
-      imageSrc: "/images/gallery/qm_1.jpg",
-    },
-    {
-      id: "qm_2",
-      title: "Hands-on Physics Experiment Session",
-      category: "Hands-on STEM",
-      description:
-        "Students observing and participating in interactive physics experiments designed to make complex science simple and engaging.",
-      imageSrc: "/images/gallery/qm_2.jpg",
-    },
-    {
-      id: "qm_3",
-      title: "Simplified Science Learning Materials Distribution",
-      category: "Learning Kits",
-      description:
-        "Distributing simplified science guidebooks and learning kits to eager students across underserved school communities.",
-      imageSrc: "/images/gallery/qm_3.jpg",
-    },
-    {
-      id: "qm_4",
-      title: "Student Mentorship & Critical Thinking Workshop",
-      category: "Mentorship",
-      description:
-        "Engaging students in group discussions to nurture problem-solving, critical thinking, and curiosity in frontier science.",
-      imageSrc: "/images/gallery/qm_4.jpg",
-    },
-    {
-      id: "qm_5",
-      title: "Public School Science Outreach in Nigeria",
-      category: "School Outreach",
-      description:
-        "Bringing engaging physics and STEM demonstrations directly to students in local government public schools.",
-      imageSrc: "/images/gallery/qm_5.jpg",
-    },
-    {
-      id: "qm_6",
-      title: "Classroom Physics & Chemistry Demonstration",
-      category: "Hands-on STEM",
-      description:
-        "Interactive experiments showing fundamental principles of energy, motion, and matter in an approachable classroom environment.",
-      imageSrc: "/images/gallery/qm_6.jpg",
-    },
-    {
-      id: "qm_7",
-      title: "Empowering Young Female Innovators in STEM",
-      category: "Mentorship",
-      description:
-        "Inspiring young Nigerian girls to excel in physics, chemistry, and mathematics through active mentorship.",
-      imageSrc: "/images/gallery/qm_7.jpg",
-    },
-    {
-      id: "qm_8",
-      title: "Student Engagement & Interactive Science Quiz",
-      category: "School Outreach",
-      description:
-        "Rewarding student participation and curiosity during interactive QMAI science workshops.",
-      imageSrc: "/images/gallery/qm_8.jpg",
-    },
-    {
-      id: "qm_9",
-      title: "Collaborative Science Problem Solving",
-      category: "Hands-on STEM",
-      description:
-        "Students working in groups to solve practical physics puzzles using simplified learning aids.",
-      imageSrc: "/images/gallery/qm_9.jpg",
-    },
-    {
-      id: "qm_10",
-      title: "Documented Impact & School Outreach Session",
-      category: "School Outreach",
-      description:
-        "Documented photographs from our ongoing educational outreach across public school districts in Nigeria.",
-      imageSrc: "/images/gallery/qm_10.jpg",
-    },
-    {
-      id: "qma_flyer",
-      title: "Quantum Minds Africa Initiative Official Banner",
-      category: "Official Platform",
-      description:
-        "Official launching and program outline for Quantum Minds Africa Initiative (QMAI).",
-      imageSrc: "/images/gallery/qma_flyer.jpeg",
-    },
-  ];
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(GALLERY_ITEMS.map((i) => i.category)))],
+    []
+  );
+
+  const filteredItems = useMemo(
+    () =>
+      activeCategory === "All"
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter((i) => i.category === activeCategory),
+    [activeCategory]
+  );
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-700 font-sans selection:bg-amber-400 selection:text-slate-950">
-      
-      {/* Navbar */}
       <Navbar onOpenDonation={() => setIsDonationOpen(true)} />
-
-      {/* Modals */}
       <DonationModal isOpen={isDonationOpen} onClose={() => setIsDonationOpen(false)} />
       <GalleryModal item={selectedGalleryItem} onClose={() => setSelectedGalleryItem(null)} />
 
@@ -149,17 +53,37 @@ export default function DedicatedGalleryPage() {
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
             Quantum Minds Africa In Action
           </h1>
-          
+
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
             Explore authentic documented photography from Quantum Minds Africa Initiative (QMAI) school outreach sessions, hands-on physics experiments, and learning material distributions across Nigerian public schools.
           </p>
         </div>
       </section>
 
-      {/* Gallery Grid Section */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Category Filters + Gallery Grid */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div className="flex flex-wrap items-center gap-2">
+          {categories.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
+                  active
+                    ? "bg-slate-900 text-amber-400 shadow-sm"
+                    : "bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {galleryItems.map((item) => (
+          {filteredItems.map((item) => (
             <div
               key={item.id}
               onClick={() => setSelectedGalleryItem(item)}
@@ -177,9 +101,9 @@ export default function DedicatedGalleryPage() {
                 </span>
               </div>
               <div className="p-6 space-y-2">
-                <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-1">
+                <h2 className="text-lg font-extrabold text-slate-900 group-hover:text-amber-600 transition-colors line-clamp-1">
                   {item.title}
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                   {item.description}
                 </p>
@@ -193,17 +117,7 @@ export default function DedicatedGalleryPage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-[#0f172a] text-slate-300 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div>&copy; {new Date().getFullYear()} Quantum Minds Africa Initiative (QMAI). All rights reserved.</div>
-          <div className="flex items-center space-x-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            <span>100% Transparent NGO Educational Outreach</span>
-          </div>
-        </div>
-      </footer>
-
+      <SiteFooter />
     </div>
   );
 }
