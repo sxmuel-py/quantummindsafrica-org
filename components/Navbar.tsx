@@ -19,6 +19,7 @@ export default function Navbar({ onOpenDonation }: NavbarProps) {
     { name: "About", href: "/about" },
     { name: "Founder", href: "/founder" },
     { name: "Programs", href: "/programs" },
+    { name: "Outreach", href: "/outreach" },
     { name: "Gallery", href: "/gallery" },
     { name: "FAQ", href: "/faq" },
     { name: "Contact", href: "/contact" },

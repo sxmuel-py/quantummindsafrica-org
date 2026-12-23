@@ -62,6 +62,27 @@ export default function DedicatedGalleryPage() {
 
       {/* Category Filters + Gallery Grid */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        {/* Link to Full Editorial Outreach Reports */}
+        <div className="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="space-y-1">
+            <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">
+              New Field Reports Published
+            </p>
+            <h2 className="text-base sm:text-lg font-extrabold">
+              Read the full Okun Ajah (Gravity) &amp; Olomu Secondary School (Thermal Physics) reports
+            </h2>
+            <p className="text-xs text-slate-300">
+              Includes full session write-ups, students reached, instructional hours delivered, learning outcomes, and captioned photo sets.
+            </p>
+          </div>
+          <Link
+            href="/outreach"
+            className="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition-colors"
+          >
+            View Outreach Reports →
+          </Link>
+        </div>
+
         <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => {
             const active = activeCategory === cat;
