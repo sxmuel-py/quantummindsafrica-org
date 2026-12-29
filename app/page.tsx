@@ -91,11 +91,11 @@ export default function Home() {
                   NG
                 </div>
                 <div className="inline-flex h-8 w-8 rounded-full ring-2 ring-slate-900 bg-slate-700 items-center justify-center font-bold text-amber-400 text-[10px]">
-                  +12k
+                  +1k
                 </div>
               </div>
               <div className="font-medium text-slate-200">
-                Over <span className="font-bold text-white">12,000+ students</span> reached in Nigeria
+                Over <span className="font-bold text-white">1,000+ students</span> reached in Nigeria
               </div>
             </div>
           </div>
